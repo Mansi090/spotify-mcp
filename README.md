@@ -1,7 +1,7 @@
 # spotify-mcp
 
 An MCP server that lets Claude Desktop control your Spotify and build playlists.
-**Phase 1:** search, playlists, playback. **Phase 2:** no-repeat discovery, vibe playlists, artist digging, mood mixes.
+**Phase 1:** search, playlists, playback. **Phase 2:** no-repeat discovery, vibe playlists, artist digging, mood mixes. **Phase 3:** taste DNA, friend blend, calendar-aware music, lyrics vibe check.
 
 ## 1. Create a Spotify developer app (about 5 min)
 
@@ -27,6 +27,13 @@ Tokens refresh automatically. Run `npm run login` again only if you're told to (
 
 ### Optional: Last.fm key (for `dig_artist`)
 Get a free key at https://www.last.fm/api/account/create and add `LASTFM_API_KEY=...` to `.env`.
+
+### Optional: calendar link
+`GOOGLE_CALENDAR_ICS_URL=` (Google Calendar → Settings → Integrate calendar → secret iCal address). Only needed if Claude is not passing events from its own Calendar connector.
+
+### Notes
+- Friend blend: Spotify only lets the app read playlists you own or collaborate on, so friends swap a taste card from `export_my_taste`.
+- Lyrics come from LRCLIB (free, no key). Only theme scores are kept. Lyric text is never stored or returned.
 
 ## 3. Connect to Claude Desktop
 
@@ -54,6 +61,7 @@ For Claude Code: `claude mcp add spotify -- node /Users/mansi/spotify-mcp/dist/i
 | Search | `search` (max 10 results per call, page with `offset`) |
 | Playlists | `get_my_playlists`, `get_playlist_tracks`, `create_playlist`, `add_tracks_to_playlist`, `remove_tracks_from_playlist` |
 | Discovery | `get_my_taste`, `filter_unheard`, `build_vibe_playlist`, `dig_artist` (needs `LASTFM_API_KEY`), `mood_mix` (gym, commute, focus, party, driving_calm, driving_confident) |
+| Phase 3 | `taste_dna_report`, `export_my_taste` + `blend_with_friend`, `plan_music_for_day` + `start_music_for_now`, `lyrics_vibe_check` + `filter_by_theme` |
 | Playback (Premium) | `now_playing`, `list_devices`, `play`, `pause`, `next_track`, `previous_track`, `add_to_queue`, `set_volume` |
 
 ## Layout

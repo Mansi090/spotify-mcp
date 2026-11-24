@@ -3,3 +3,5 @@ dist/
 .env
 .tokens.json
 .history.json
+.taste-history.json
+.lyrics-cache.json
