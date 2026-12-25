@@ -1,7 +1,18 @@
 # spotify-mcp
 
-An MCP server that lets Claude Desktop control your Spotify and build playlists.
-**Phase 1:** search, playlists, playback. **Phase 2:** no-repeat discovery, vibe playlists, artist digging, mood mixes. **Phase 3:** taste DNA, friend blend, calendar-aware music, lyrics vibe check.
+An MCP server that lets Claude control Spotify, find music you haven't heard, and build playlists from a plain sentence. It has **26 tools**.
+
+Ask things like:
+
+- *"Make me a loud Haryanvi gym playlist with nothing I've heard before."*
+- *"Look at my calendar and plan music for the day."*
+- *"What does my taste say about me?"*
+
+## What makes it interesting
+
+- **No-repeat discovery:** Spotify only shares your last 50 plays, so the server keeps its own local history. It also matches songs by title and artist, so a re-release doesn't count as new.
+- **Safe login:** it uses OAuth with PKCE, so there is no client secret to store. Tokens refresh on their own.
+- **Handles API limits:** it retries when rate limited and returns errors Claude can explain.
 
 ## 1. Create a Spotify developer app (about 5 min)
 
@@ -44,7 +55,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
   "mcpServers": {
     "spotify": {
       "command": "node",
-      "args": ["/Users/mansi/spotify-mcp/dist/index.js"]
+      "args": ["/path/to/spotify-mcp/dist/index.js"]
     }
   }
 }
@@ -52,7 +63,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 Fully quit Claude Desktop (Cmd+Q) and reopen it. Then try: *"what's playing?"* or *"make me a loud Haryanvi gym playlist"*.
 
-For Claude Code: `claude mcp add spotify -- node /Users/mansi/spotify-mcp/dist/index.js`
+For Claude Code: `claude mcp add spotify -- node /path/to/spotify-mcp/dist/index.js`
 
 ## Tools
 
